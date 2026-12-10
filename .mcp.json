@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "routeanyday": {
+      "type": "http",
+      "url": "https://routeanyday.com/mcp"
+    }
+  }
+}

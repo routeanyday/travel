@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.routeanyday/travel",
+  "title": "RouteAnyDay Travel Search",
+  "description": "Free real-time worldwide flights, hotels, and local attractions search across 1,000+ airlines, hotels, and travel providers with direct booking links. No API key required.",
+  "version": "1.0.0",
+  "websiteUrl": "https://routeanyday.com",
+  "repository": {
+    "url": "https://github.com/routeanyday/travel",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://routeanyday.com/mcp"
+    }
+  ]
+}
