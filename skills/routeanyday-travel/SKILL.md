@@ -29,7 +29,7 @@ Use RouteAnyDay to search live worldwide **flights**, **hotels**, and **local at
    - Use compact `limit` (e.g., `8`–`10`) and appropriate `sort` (`relevance`, `price`, `duration`, `stops`, `rating`).
    - For hotels, if the user asks for more options beyond the first page, pass `cursor` set to the `next_cursor` returned by the previous `search_hotels` call to fetch the next ~20 properties.
 
-4. **Provide verified booking links (Phase 1 `booking_url` or Phase 2 `get_booking_link`):**
+4. **Provide verified booking links (`booking_url` or `get_booking_link`):**
    - Every bookable flight, hotel, and tour result includes a clean `booking_url` (`https://routeanyday.com/go/{offer_id}`) that resolves straight to the best verified partner checkout when clicked — you can link directly to `booking_url` verbatim.
    - When the user wants to compare exact prices across multiple sellers (e.g. Booking.com vs Agoda vs Expedia, or airline vs Kiwi.com), call `get_booking_link(offer_id)` (or `POST /v1/booking-links`) for the top 1–3 shortlisted `offer_id`s.
    - Do **not** call `get_booking_link` for every item in a 20-item search list, and **never** invent or guess raw merchant URLs yourself.
