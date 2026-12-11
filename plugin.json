@@ -1,8 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "routeanyday-travel",
-  "version": "1.0.0",
-  "description": "Free real-time worldwide flights, hotels, and local attractions search via RouteAnyDay MCP with direct booking links.",
+  "version": "1.0.1",
+  "description": "Free real-time worldwide flights, hotels, and local attractions search via RouteAnyDay MCP with verified booking links.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -19,5 +21,30 @@
     "tours",
     "mcp",
     "trip-planning"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RouteAnyDay Travel Search",
+        "shortDescription": "Free real-time worldwide flights, hotels, and local tours search",
+        "longDescription": "Search live worldwide flights, hotels, and local tours or landmarks across 1,000+ airlines, hotels, and travel providers with verified partner booking links. Read-only search with no API key or user account required.",
+        "developerName": "RouteAnyDay",
+        "category": "Travel",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://routeanyday.com",
+        "privacyPolicyURL": "https://routeanyday.com/privacy",
+        "termsOfServiceURL": "https://routeanyday.com/terms",
+        "defaultPrompt": [
+          "Find direct flights from London to Barcelona next month for 2 adults.",
+          "Find 4-star hotels near the beach in Phuket for 5 nights under $800.",
+          "Plan a weekend trip to Tokyo with flights from Seoul, a Shinjuku hotel, and top tours."
+        ],
+        "brandColor": "#34D399",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
 }
