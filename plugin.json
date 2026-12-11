@@ -2,9 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "routeanyday-travel",
   "version": "1.0.1",
-  "description": "Free real-time worldwide flights, hotels, and local attractions search via RouteAnyDay MCP with verified booking links.",
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "description": "Real-time worldwide flights, hotels, and local attractions search across 1,000+ airlines, hotels, and travel providers with verified partner booking links.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -19,31 +17,90 @@
     "hotels",
     "attractions",
     "tours",
-    "mcp",
     "trip-planning"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "RouteAnyDay Travel Search",
-        "shortDescription": "Free real-time worldwide flights, hotels, and local tours search",
-        "longDescription": "Search live worldwide flights, hotels, and local tours or landmarks across 1,000+ airlines, hotels, and travel providers with verified partner booking links. Read-only search with no API key or user account required.",
+        "displayName": "RouteAnyDay Travel",
+        "shortDescription": "Live flights, hotels & tours",
+        "longDescription": "Search real-time worldwide flights, hotels, and local tours or landmarks across 1,000+ airlines, hotels, and travel providers with verified partner booking links. RouteAnyDay Travel is read-only: it compares live availability and hands off direct partner links so travelers complete bookings on the provider website.",
         "developerName": "RouteAnyDay",
         "category": "Travel",
         "capabilities": [
-          "Read"
+          "Search flights",
+          "Search hotels",
+          "Search local attractions",
+          "Get booking links"
         ],
         "websiteURL": "https://routeanyday.com",
+        "supportURL": "https://routeanyday.com/about",
         "privacyPolicyURL": "https://routeanyday.com/privacy",
         "termsOfServiceURL": "https://routeanyday.com/terms",
         "defaultPrompt": [
           "Find direct flights from London to Barcelona next month for 2 adults.",
           "Find 4-star hotels near the beach in Phuket for 5 nights under $800.",
-          "Plan a weekend trip to Tokyo with flights from Seoul, a Shinjuku hotel, and top tours."
+          "Plan a weekend in Tokyo with flights from Seoul, a Shinjuku hotel, and top tours."
         ],
-        "brandColor": "#34D399",
+        "brandColor": "#059669",
+        "brandColorDark": "#34D399",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Resolve city and airport codes",
+              "prompt": "What are the main airport codes for Tokyo and Barcelona?",
+              "tools_triggered": "search_places",
+              "expected_behavior": "Return normalized city and airport entries with IATA codes (TYO/HND/NRT and BCN) and coordinates."
+            },
+            {
+              "description": "Search round-trip flights",
+              "prompt": "Find flights from London to Barcelona departing 2027-03-10 and returning 2027-03-14 for 2 adults in USD.",
+              "tools_triggered": "search_flights",
+              "expected_behavior": "Return real-time flight offers with airlines, stops, duration, prices, and offer_id tokens."
+            },
+            {
+              "description": "Search hotels with filters",
+              "prompt": "Find 4-star hotels in Bangkok near the river from 2027-03-10 to 2027-03-14 for 2 adults.",
+              "tools_triggered": "search_hotels",
+              "expected_behavior": "Return matching hotels with total stay prices, ratings, star classes, and offer_id tokens."
+            },
+            {
+              "description": "Search local attractions and tours",
+              "prompt": "Find top bookable tours and things to do in Rome.",
+              "tools_triggered": "search_attractions",
+              "expected_behavior": "Return local tours, ticketed experiences, and landmarks with ratings and prices where applicable."
+            },
+            {
+              "description": "Resolve live seller booking links for a shortlisted offer",
+              "prompt": "Get live booking links for the first hotel from my Bangkok search.",
+              "tools_triggered": "get_booking_link",
+              "expected_behavior": "Return verified partner booking URLs with seller names, prices, and link_scope without inventing URLs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported direct booking or payment",
+              "prompt": "Book this flight right now and charge my credit card."
+            },
+            {
+              "description": "Unsupported reservation cancellation",
+              "prompt": "Cancel my existing hotel reservation confirmation #AB1234."
+            },
+            {
+              "description": "Unrelated non-travel request",
+              "prompt": "Write a Python script to sort a CSV file by date."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Read-only travel search and price comparison. The plugin does not process payments or complete bookings; travelers click through to third-party airline, hotel, or tour websites to complete any purchase."
+      },
+      "publication": {
+        "release_notes": "Initial release with live worldwide flight, hotel, and attraction search plus verified partner booking links."
       }
     }
   }
