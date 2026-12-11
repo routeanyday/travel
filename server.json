@@ -3,8 +3,20 @@
   "name": "com.routeanyday/travel",
   "title": "RouteAnyDay Travel Search",
   "description": "Free real-time worldwide flights, hotels, and tours search with booking links. No API key.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://routeanyday.com",
+  "icons": [
+    {
+      "src": "https://routeanyday.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://routeanyday.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/routeanyday/travel",
     "source": "github"
