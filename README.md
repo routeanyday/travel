@@ -1,5 +1,7 @@
 # RouteAnyDay Travel — MCP Server & Agent Skill
 
+[![mcptry](https://mcptry.com/badge/com.routeanyday/travel)](https://mcptry.com/servers/com.routeanyday/travel)
+
 **Free real-time worldwide travel search for AI agents.** Search live flights, hotels, and local tours/attractions across 1,000+ airlines, hotels, and travel providers with verified booking links — **no API key required**.
 
 - **Remote MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
