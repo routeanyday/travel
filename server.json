@@ -2,19 +2,23 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.routeanyday/travel",
   "title": "RouteAnyDay Travel Search",
-  "description": "Free real-time worldwide flights, hotels, and tours search with booking links. No API key.",
-  "version": "1.0.1",
+  "description": "Free real-time worldwide flights, hotels, Airbnb & tours search with booking links. No API key.",
+  "version": "1.2.0",
   "websiteUrl": "https://routeanyday.com",
   "icons": [
     {
       "src": "https://routeanyday.com/icon.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     },
     {
       "src": "https://routeanyday.com/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "repository": {

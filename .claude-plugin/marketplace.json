@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "routeanyday-travel",
-      "description": "Free real-time worldwide flights, hotels, and local attractions search via RouteAnyDay MCP with direct booking links. No API key required.",
-      "version": "1.0.0",
+      "description": "Free real-time worldwide flights, hotels, Airbnb stays, and local tours search via RouteAnyDay MCP with interactive MCP App UI and direct booking links. No API key required.",
+      "version": "1.2.0",
       "author": {
         "name": "RouteAnyDay"
       },
