@@ -5,7 +5,8 @@
 **Free real-time worldwide travel search for AI agents.** Search live flights, hotels/Airbnb stays, local tours/attractions, and prepaid travel eSIM plans across 200+ countries with verified booking links — **no API key required**.
 
 - **Remote MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
-- **Agent Setup (`llms.txt`):** `https://routeanyday.com/llms.txt`
+- **Agent Setup (`llms.txt` / `llms-full.txt`):** `https://routeanyday.com/llms.txt` · `https://routeanyday.com/llms-full.txt`
+- **Discovery Manifests:** `/.well-known/mcp.json` · `/.well-known/agent-skills/index.json` · `/.well-known/agent-card.json` · `/.well-known/api-catalog`
 - **OpenAPI 3.1 Spec:** `https://routeanyday.com/v1/openapi.json`
 - **Live Web Search:** `https://routeanyday.com`
 
@@ -52,7 +53,21 @@ Or add to `.cursor/mcp.json`:
 
 [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20RouteAnyDay%20MCP-007ACC?style=for-the-badge)](vscode:mcp/install?%7B%22name%22%3A%22routeanyday%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Frouteanyday.com%2Fmcp%22%7D)
 
-### Claude Desktop / Claude.ai / Windsurf / Cline / Goose
+### Gemini CLI (Extension)
+
+```bash
+gemini extensions install https://github.com/routeanyday/travel
+```
+
+### OpenAI Codex (Plugin / MCP)
+
+Includes `.codex-plugin/plugin.json`, `.mcp.json`, and `skills/routeanyday-travel/SKILL.md`. Or add the remote MCP directly:
+
+```bash
+codex mcp add routeanyday --url https://routeanyday.com/mcp
+```
+
+### Claude Desktop / Claude.ai / ChatGPT / Windsurf / Cline / Goose / OpenClaw
 
 Add a remote Streamable HTTP MCP server pointing to:
 
@@ -60,15 +75,13 @@ Add a remote Streamable HTTP MCP server pointing to:
 https://routeanyday.com/mcp
 ```
 
-### ChatGPT / Custom GPT Actions
+### Custom GPT Actions (OpenAPI)
 
 Import the OpenAPI 3.1 spec directly in Custom GPT Actions:
 
 ```text
 https://routeanyday.com/v1/openapi.json
 ```
-
-*(For ChatGPT MCP connectors requiring direct merchant domains, use `https://routeanyday.com/mcp?link_mode=direct`.)*
 
 ---
 

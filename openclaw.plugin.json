@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openclaw.ai/schemas/plugin.schema.json",
+  "id": "routeanyday-travel",
+  "name": "RouteAnyDay Travel",
+  "version": "1.3.0",
+  "description": "Free real-time worldwide flights, hotels/Airbnb, local attractions/tours, and travel eSIM search with verified partner booking links. No API key required.",
+  "homepage": "https://routeanyday.com",
+  "repository": "https://github.com/routeanyday/travel",
+  "license": "MIT",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "skills": [
+    "skills/routeanyday-travel"
+  ],
+  "mcpServers": {
+    "routeanyday": {
+      "type": "http",
+      "url": "https://routeanyday.com/mcp"
+    }
+  }
+}

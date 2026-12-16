@@ -10,7 +10,7 @@ Use RouteAnyDay to search live worldwide **flights**, **hotels/Airbnb**, **local
 
 ## Endpoints
 
-- **MCP (Streamable HTTP):** `https://routeanyday.com/mcp` (for ChatGPT use `https://routeanyday.com/mcp?link_mode=direct`)
+- **MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
 - **REST API Base:** `https://routeanyday.com/v1`
 - **OpenAPI 3.1 Spec:** `https://routeanyday.com/v1/openapi.json`
 
@@ -44,8 +44,8 @@ Use RouteAnyDay to search live worldwide **flights**, **hotels/Airbnb**, **local
   - `exact_offer`: links directly to that verified seller quote — attach each quote's price to its own `seller` and `room_name`/`occupancy`.
   - `search_results`: pre-filled partner search page for the same route/city/dates — present it as "Search these dates on `<seller>`" rather than claiming it locks an exact fare.
   - `brand_general`: general partner page for that vertical.
-- **Respect `price_scope` and `observed_at`:**
-  - `single_adult_cached` (e.g., Aviasales 48h cache) is a single-adult historical benchmark — **never** multiply it into a family total or claim it is a live guaranteed fare.
+- **Respect `price_scope`:**
+  - `per_adult` fares are priced for one adult (do not present them as a multi-passenger family total); `party` fares cover all requested passengers.
   - Do not claim a hotel room fits a family if `occupancy` is `unconfirmed`.
 - **Never book or pay** on behalf of the user — hand off the verified booking link so the user completes checkout on the partner site.
 
