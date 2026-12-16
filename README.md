@@ -1,6 +1,6 @@
 # RouteAnyDay Travel — MCP Server & Agent Skill
 
-[![mcptry](https://mcptry.com/badge/com.routeanyday/travel)](https://mcptry.com/servers/com.routeanyday/travel)
+[![mcptry](https://mcptry.com/badge/com.routeanyday/travel)](https://mcptry.com/servers/com.routeanyday/travel) [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=RouteAnyDay&connectorUrl=https%3A%2F%2Frouteanyday.com%2Fmcp)
 
 **Free real-time worldwide travel search for AI agents.** Search live flights, hotels/Airbnb stays, local tours/attractions, and prepaid travel eSIM plans across 200+ countries with verified booking links — **no API key required**.
 
@@ -19,6 +19,12 @@
 ```bash
 npx skills add routeanyday/travel
 ```
+
+### Claude.ai / Claude Desktop (1-Click Install)
+
+[![Add to Claude](https://img.shields.io/badge/Claude-Add%20RouteAnyDay%20MCP-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=RouteAnyDay&connectorUrl=https%3A%2F%2Frouteanyday.com%2Fmcp)
+
+Or manually in **Claude → Settings → Connectors → Add custom connector**: `https://routeanyday.com/mcp`
 
 ### Claude Code (Plugin + Remote MCP + Skill)
 
