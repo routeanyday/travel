@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "routeanyday-travel",
-  "version": "1.2.0",
-  "description": "Real-time worldwide flights, hotels, Airbnb stays, and local attractions search across 1,000+ airlines, stays, and tour providers with interactive MCP App UI and verified partner booking links.",
+  "version": "1.3.0",
+  "description": "Real-time worldwide flights, hotels, local attractions, and travel eSIM search across 1,000+ airlines, hotels, and travel providers with verified partner booking links.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -15,23 +15,24 @@
     "travel",
     "flights",
     "hotels",
-    "airbnb",
     "attractions",
     "tours",
+    "esim",
     "trip-planning"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "RouteAnyDay Travel",
-        "shortDescription": "Live flights, hotels, Airbnb & tours",
-        "longDescription": "Search real-time worldwide flights, hotels, Airbnb stays, and local tours or landmarks across 1,000+ airlines, stays, and travel providers with interactive result cards and verified partner booking links. RouteAnyDay Travel is read-only: it compares live availability and hands off direct partner links so travelers complete bookings on the provider website.",
+        "shortDescription": "Live flights, hotels, tours & eSIM",
+        "longDescription": "Search real-time worldwide flights, hotels/Airbnb stays, local tours or landmarks, and prepaid travel eSIM plans across 200+ countries with verified partner booking links. RouteAnyDay Travel is read-only: it compares live availability and hands off direct partner links so travelers complete bookings on the provider website.",
         "developerName": "RouteAnyDay",
         "category": "Travel",
         "capabilities": [
           "Search flights",
           "Search hotels",
           "Search local attractions",
+          "Search travel eSIM",
           "Get booking links"
         ],
         "websiteURL": "https://routeanyday.com",
@@ -101,7 +102,7 @@
         "commerce_description": "Read-only travel search and price comparison. The plugin does not process payments or complete bookings; travelers click through to third-party airline, hotel, or tour websites to complete any purchase."
       },
       "publication": {
-        "release_notes": "v1.2.0: Added live Airbnb listings with bedroom/amenity filters, interactive MCP App result cards with photo carousels and stop timelines, tour date/language/group filters, point-of-sale market alignment, and clickable partner review links."
+        "release_notes": "Initial release with live worldwide flight, hotel, and attraction search plus verified partner booking links."
       }
     }
   }

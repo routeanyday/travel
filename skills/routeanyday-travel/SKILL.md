@@ -1,12 +1,12 @@
 ---
 name: routeanyday-travel
-version: 1.2.0
-description: Search real-time worldwide flights, hotels, and local attractions/tours and retrieve verified partner booking links using RouteAnyDay MCP (https://routeanyday.com/mcp) or REST API (https://routeanyday.com/v1/*). Use whenever the user asks to find flights, compare airfare, search hotels/stays, plan a trip budget, discover things to do/tours/museums/local sights, or get booking links for travel.
+version: 1.3.0
+description: Search real-time worldwide flights, hotels, local attractions/tours, and travel eSIM plans and retrieve verified partner booking links using RouteAnyDay MCP (https://routeanyday.com/mcp) or REST API (https://routeanyday.com/v1/*). Use whenever the user asks to find flights, compare airfare, search hotels/stays, plan a trip budget, discover things to do/tours/museums/local sights, find travel eSIM/mobile data plans, or get booking links for travel.
 ---
 
 # RouteAnyDay Travel Search Skill
 
-Use RouteAnyDay to search live worldwide **flights**, **hotels**, and **local attractions** and return verified booking links. Works via **MCP** (preferred) or **REST API** (no API key required).
+Use RouteAnyDay to search live worldwide **flights**, **hotels/Airbnb**, **local attractions**, and **travel eSIM plans** and return verified booking links. Works via **MCP** (preferred) or **REST API** (no API key required).
 
 ## Endpoints
 
@@ -20,6 +20,7 @@ Use RouteAnyDay to search live worldwide **flights**, **hotels**, and **local at
    - **Flights:** origin, destination, departure date (`YYYY-MM-DD`; return date optional for one-way), passengers (`adults`, `children`, `infants`), plus optional `cabin`, `max_stops` (`0` for nonstop only), `include_airlines` / `exclude_airlines` (2-letter IATA codes like `["VJ", "FD"]`, airline names like `["VietJet Air"]`, or alliances `STAR_ALLIANCE`/`SKYTEAM`/`ONEWORLD` on default search). Pass `deep_search: true` (~10–20s, compact default `limit=10`) when the user asks for the lowest budget/low-cost carrier fares (e.g. VietJet, mixed-carrier combos) or wants both outbound and return flight times immediately in one call.
    - **Hotels & Stays:** destination city (`location`), specific `hotel_name`, or `lat`/`lng`; optional `property_type` (`"hotel"` default, `"vacation_rental"` for apartments/villas/Vrbo, or `"airbnb"` for live Airbnb listings); `check_in`, `check_out`, `adults`, and **exact `child_ages` / `infant_ages`** whenever children or infants are traveling (never guess ages). Pass optional `area` (e.g. `"city center"`, `"near beach"`, `"by the river"`, `"near airport"`), `preferences` (e.g. `["sea view", "pool", "breakfast included"]`), `min_price`/`max_price` (full-stay budget), or `stars` (`[4, 5]`) whenever the user mentions them; if the request is very broad, optionally ask briefly about preferred area and budget *or* star tier without interrogating the user for every filter.
    - **Attractions & Tours:** city or coordinates; whenever trip dates are known (e.g. alongside flights or hotels), always pass `date_from` and `date_to` (`YYYY-MM-DD`) so seasonal or unavailable tours are filtered out; pass `guests` (`adults`, `children`, `child_ages`) when traveling with children (automatically filters out adults-only tours), plus optional `query`, `categories` (`museum`, `tour`, `guided`, `day_trip`, `tickets`, `food`, `outdoor`, `cruise`, `cultural`, `hop_on_hop_off`, `sight`), `scope` (`"in_city"` vs `"outside_city"`), `guided`, `guide_language`, `group_type` (`"private"` / `"small_group"`), `transfer_included`, `skip_the_line`, `free_cancellation`, `instant_confirmation`, `min_price`/`max_price`, `min_rating`, and `max_duration_minutes`.
+   - **Travel eSIM (Mobile Data):** pass `destination` as a country name (`"Japan"`), ISO-2 code (`"JP"`), city name (`"Tokyo"` — auto-mapped to its country), or multi-country region (`"Europe"`, `"Asia"`, `"Global"`), plus `trip_days` whenever trip length is known (e.g. `7`, `14`, `35` — smartly scopes validity tiers and avoids 0-result traps), and optional `min_data_gb`, `unlimited_only`, `voice_and_sms`, `max_price`, `currency`, and `sort` (`"price"` | `"best"` | `"data"` | `"validity"`).
    - **Market & currency alignment:** Whenever the user's country/region is known or can be inferred (from profile, currency, language, or departure city, e.g. `US`, `GB`, `DE`, `FR`, `ES`, `JP`, `TH`, `RU`), proactively pass `market` (2-letter ISO code) and matching `currency` across `search_flights`, `search_hotels`, and `search_attractions` so regional taxes, POS fares, and checkout links align with what the user sees. Otherwise default `currency` to `USD`.
 
 2. **Resolve locations when ambiguous:**
@@ -71,7 +72,12 @@ curl -s -X POST "https://routeanyday.com/v1/attractions/search" \
   -H "Content-Type: application/json" \
   -d '{"location":"BCN","currency":"USD","limit":10}'
 
-# 5. Get verified booking links for shortlisted offer_id
+# 5. Search travel eSIM plans (country, city, region, or Global)
+curl -s -X POST "https://routeanyday.com/v1/esim/search" \
+  -H "Content-Type: application/json" \
+  -d '{"destination":"Tokyo","min_days":7,"sort":"best","limit":10}'
+
+# 6. Get verified booking links for shortlisted offer_id
 curl -s -X POST "https://routeanyday.com/v1/booking-links" \
   -H "Content-Type: application/json" \
   -d '{"offer_id":"<offer_id>"}'
@@ -84,6 +90,7 @@ curl -s -X POST "https://routeanyday.com/v1/booking-links" \
   - **Card layout & alignment:** Render each option as a soft rounded card (`space-y-2`, no harsh horizontal divider lines between cards) with a fixed CSS grid so every column aligns vertically across all cards and the right-hand price + **`Book →`** CTA stays anchored on the right even in narrow chat panes (~520px).
   - **Flights:** Show short date labels with direction arrows and the leg's airline directly underneath each date (`↗ Feb 20` / `Turkish Airlines`, `↙ Feb 28` / `Turkish Airlines` — never `OUT`/`RET`), aligned departure/arrival clocks with IATA codes and a reserved `+1d` next-day arrival slot, total leg duration (including layovers), route line with green `Direct` or hollow stop dots + amber layover summary (`1 stop · IST (2h 10m)` / `2 stops · SAW, AUH`), an expandable **`Stops ▾`** vertical segment timeline (departure/duration/arrival stacked in the left time column, `○ │ ●` rail, airport + calm date always in the middle column without yellow highlights, airline + flight number on the right, and a single bottom footer with `Total · ...` on the left and `All times are local to each airport` on the right), shared ticket-level baggage badges written out cleanly (with bag counts/kg when present, e.g. `✓ Carry-on (7 kg)`, `✓ 1× checked bag (23 kg)`, `✓ Carry-on included`, or `Personal item only` when neither is included), total price, and a direct clickable **`Book →`** button pointing verbatim to `booking_url`. Do not display internal data-provider names (like `Kiwi.com` or `Klook`) as card badges.
   - **Hotels/Airbnb & Attractions:** Show name, stars/rating/reviews (make the rating clickable to `reviews_url` when present), free cancellation badge (when true), nightly + total price, and a clickable **`View deal →`** / **`Tickets →`** button pointing to `booking_url`.
+  - **Travel eSIM:** Use a clean 3-column grid (`84px minmax(0,1fr) 98px`, no vertical divider lines): left fixed compact quota column with bold `data` on top (`20 GB` / `Unlimited`) and plain muted `validity_days` underneath (`30 days`, no pill/border); middle column with a green signal-bars icon + local networks on line 1 (`SoftBank · KDDI · Rakuten`, or a globe icon + `Europe · 41 countries` for regional/global — never display store/provider names like `Airalo`) and useful pills below (`✓ <Country> included` when `matched_country` is present, `max_speed` like `5G`/`4G`, daily FUP like `3 GB/day full speed` from `fair_usage` on unlimited plans, `Data only` or `100 min · 100 SMS`, and `ID required` when `kyc_required` is true; omit filler tags like `Top-up ready`); right column with price + `$/GB` (or `$/day` for unlimited) and a clickable **`Get eSIM →`** button pointing to `booking_url`.
   - **Inline UI attribution:** When rendering `/go/` links (`booking_url` or `reviews_url`) inside an inline HTML widget, append `&ui=inline` (or `?ui=inline` if there is no `?` yet) while preserving all existing query parameters verbatim. Leave plain Markdown links unchanged.
   - Follow the host's theming and CSP rules (use host semantic CSS variables so both light and dark modes look sharp, keep inline height compact, and never hardcode external unallowlisted scripts).
 - **Text / CLI Fallback:** When the host does not support inline HTML widgets, present a crisp, compact Markdown table with separate outbound and return date/time columns (for round-trip flights), stops with layover airports, price, and clickable `booking_url` links.

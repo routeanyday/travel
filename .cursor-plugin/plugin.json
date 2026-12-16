@@ -1,7 +1,7 @@
 {
   "name": "routeanyday-travel",
-  "version": "1.2.0",
-  "description": "Free real-time worldwide flights, hotels, Airbnb stays, and local tours search via RouteAnyDay MCP with interactive MCP App UI and direct booking links.",
+  "version": "1.3.0",
+  "description": "Free real-time worldwide flights, hotels, local attractions, and travel eSIM search via RouteAnyDay MCP with direct booking links.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -14,8 +14,8 @@
     "travel",
     "flights",
     "hotels",
-    "airbnb",
     "attractions",
+    "esim",
     "mcp"
   ]
 }

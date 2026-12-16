@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "routeanyday-travel",
-  "version": "1.2.0",
-  "description": "Free real-time worldwide flights, hotels, Airbnb stays, and local tours search via RouteAnyDay MCP with interactive MCP App UI and direct booking links. No API key required.",
+  "version": "1.3.0",
+  "description": "Free real-time worldwide flights, hotels, local attractions, and travel eSIM search via RouteAnyDay MCP with direct booking links. No API key required.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -15,9 +15,9 @@
     "travel",
     "flights",
     "hotels",
-    "airbnb",
     "attractions",
     "tours",
+    "esim",
     "mcp"
   ]
 }
