@@ -97,6 +97,7 @@ https://routeanyday.com/v1/openapi.json
 |---|---|
 | `search_places` | Resolve city names, airports, IATA codes, and coordinates |
 | `search_flights` | Real-time one-way & round-trip flights with departure/arrival times, stops, duration, baggage, and fare comparison |
+| `search_cheapest_dates` | Scan daily lowest one-way or round-trip fares across a flexible window (up to 62 days) with `low`/`typical`/`high` price ratings and clickable booking links |
 | `search_hotels` | Live hotel search with `area` (`"near beach"`, `"city center"`), `preferences` (`["sea view", "pool"]`), star rating, full-stay budget, guest rating, and cursor pagination |
 | `search_attractions` | Real-time tours, tickets, and local landmarks with ratings, reviews, and free-entry detection |
 | `search_esim` | Live prepaid travel eSIM plans across 203 countries, multi-country regions (`Europe`, `Asia`, etc.), and `Global` packages with 5G/4G speeds, daily FUP, smart `trip_days` filtering, and multi-currency pricing |
