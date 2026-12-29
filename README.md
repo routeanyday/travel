@@ -105,6 +105,18 @@ https://routeanyday.com/v1/openapi.json
 
 ---
 
+## Bot & Agent Sign-In (OAuth 2.0 Device Flow — Free Higher Limits)
+
+Anonymous searches work with no key up to **30/day**. To unlock **120 searches/day (1,500/month)** free without asking the user to manually copy/paste an API key, run RFC 8628 Device Flow:
+
+1. `POST https://routeanyday.com/v1/auth/device` with `{"client_name": "Your Agent"}` → returns `device_code` and `verification_uri_complete`.
+2. Send `verification_uri_complete` to the user — they sign in with **Google or GitHub** and approve in 1 click.
+3. Poll `POST https://routeanyday.com/v1/auth/device/token` with `{"device_code": "..."}` every 5 seconds until `200 OK` returns `api_key` (`Authorization: Bearer ...`) and `mcp_url`.
+
+Or get a key manually at [routeanyday.com/account](https://routeanyday.com/account).
+
+---
+
 ## Example Prompts
 
 - *"Find direct flights from London to Barcelona next month for 2 adults under $300 and 4-star hotels near the beach."*
