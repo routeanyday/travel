@@ -83,6 +83,27 @@ curl -s -X POST "https://routeanyday.com/v1/booking-links" \
   -d '{"offer_id":"<offer_id>"}'
 ```
 
+## Bot & Agent Sign-In (OAuth 2.0 Device Flow — Free Higher Limits)
+
+Anonymous searches work with no key up to **30/day**. If you hit `429` or want **120 searches/day (1,500/month)** free without asking the user to manually copy/paste an API key, run RFC 8628 Device Flow:
+
+1. **Start a device session:**
+   ```bash
+   curl -s -X POST "https://routeanyday.com/v1/auth/device" \
+     -H "Content-Type: application/json" \
+     -d '{"client_name":"Your Agent Name"}'
+   ```
+   Returns `device_code`, `user_code`, `verification_uri_complete` (`https://routeanyday.com/auth/device?code=XXXX-XXXX`), `interval` (`5`), and `expires_in` (`600`).
+2. **Send `verification_uri_complete` to the user** — they sign in with **Google or GitHub** and click **Approve & Connect** in 1 click.
+3. **Poll for the API key** every `5` seconds until `200 OK`:
+   ```bash
+   curl -s -X POST "https://routeanyday.com/v1/auth/device/token" \
+     -H "Content-Type: application/json" \
+     -d '{"device_code":"<device_code>"}'
+   ```
+   Returns `400 authorization_pending` while waiting, then `200 OK` (single-use) with `api_key`, `header` (`Authorization: Bearer <api_key>`), `mcp_url` (`https://routeanyday.com/mcp?api_key=<api_key>`), `daily_limit`, and `monthly_limit`.
+4. Send `Authorization: Bearer <api_key>` on REST requests (or connect MCP with `mcp_url`). Never print the user's raw `api_key` or `device_code` in logs or chat.
+
 ## Presenting Results
 
 - **Rich Visual Widget (when supported by the host):** If your agent environment supports rendering inline interactive HTML widgets directly in chat (such as Antigravity `generative_ui` `<agent-embed>` or Claude HTML Artifacts), render the top 4–6 shortlisted flights, hotels/Airbnb stays, or attractions as a clean, theme-adaptive inline HTML widget with:
