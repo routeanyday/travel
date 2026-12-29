@@ -62,6 +62,11 @@ curl -s -X POST "https://routeanyday.com/v1/flights/search" \
   -H "Content-Type: application/json" \
   -d '{"origin":"LON","destination":"BCN","departure_date":"2027-06-10","return_date":"2027-06-14","passengers":{"adults":1},"currency":"USD","limit":8}'
 
+# 2b. Scan cheapest flight dates across a flexible window (up to 62 days; omit trip_days for one-way)
+curl -s -X POST "https://routeanyday.com/v1/flights/cheapest-dates" \
+  -H "Content-Type: application/json" \
+  -d '{"origin":"LON","destination":"BCN","date_from":"2027-03-01","date_to":"2027-03-31","trip_days":5,"currency":"USD"}'
+
 # 3. Search hotels (with optional area, preferences, stars, budget)
 curl -s -X POST "https://routeanyday.com/v1/hotels/search" \
   -H "Content-Type: application/json" \
