@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/com.routeanyday/travel)](https://mcptry.com/servers/com.routeanyday/travel) [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=RouteAnyDay&connectorUrl=https%3A%2F%2Frouteanyday.com%2Fmcp)
 
-**Free real-time worldwide travel search for AI agents.** Search live flights, hotels/Airbnb stays, local tours/attractions, and prepaid travel eSIM plans across 200+ countries with verified booking links — **no API key required**.
+**Free real-time worldwide travel search for AI agents.** Search live flights (one-way, round-trip, multi-city, flexible dates, or specific flight numbers), hotels/Airbnb stays, local tours/attractions, restaurants/bars, and prepaid travel eSIM plans across 200+ countries with verified booking links — **no API key required**.
 
 - **Remote MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
 - **Agent Setup (`llms.txt` / `llms-full.txt`):** `https://routeanyday.com/llms.txt` · `https://routeanyday.com/llms-full.txt`
@@ -96,12 +96,13 @@ https://routeanyday.com/v1/openapi.json
 | Tool | Description |
 |---|---|
 | `search_places` | Resolve city names, airports, IATA codes, and coordinates |
-| `search_flights` | Real-time one-way & round-trip flights with departure/arrival times, stops, duration, baggage, and fare comparison |
+| `search_flights` | Real-time one-way, round-trip, and multi-city/open-jaw (`segments`) flights with optional `flight_number` filter, stops, duration, baggage, price insights, and fare comparison |
 | `search_cheapest_dates` | Scan daily lowest one-way or round-trip fares across a flexible window (up to 62 days) with `low`/`typical`/`high` price ratings and clickable booking links |
-| `search_hotels` | Live hotel search with `area` (`"near beach"`, `"city center"`), `preferences` (`["sea view", "pool"]`), star rating, full-stay budget, guest rating, and cursor pagination |
-| `search_attractions` | Real-time tours, tickets, and local landmarks with ratings, reviews, and free-entry detection |
-| `search_esim` | Live prepaid travel eSIM plans across 203 countries, multi-country regions (`Europe`, `Asia`, etc.), and `Global` packages with 5G/4G speeds, daily FUP, smart `trip_days` filtering, and multi-currency pricing |
-| `get_offer_details` | Inspect live seller quotes and room/fare metadata for a shortlisted `offer_id` |
+| `search_hotels` | Live hotels, vacation rentals, and Airbnb listings with `area` (`"near beach"`, `"city center"`), `preferences` (`["sea view", "pool"]`), star rating, full-stay budget, guest rating, and cursor pagination |
+| `search_attractions` | Real-time tours, tickets, and local landmarks with date availability, ratings, reviews, and free-entry detection |
+| `search_restaurants` | Worldwide restaurants, cafes, bakeries, street food, and bars filtered by cuisine, budget (`price_level` / `max_price_per_person`), rating, and direct table reservation links |
+| `search_esim` | Live prepaid travel eSIM plans across 200+ countries, multi-country regions (`Europe`, `Asia`, etc.), and `Global` packages with 5G/4G speeds, daily FUP, smart `trip_days` filtering, and multi-currency pricing |
+| `get_offer_details` | Inspect live seller quotes, structured guest reviews (hotels, Airbnb, tours, and restaurants), and room/fare metadata for a shortlisted `offer_id` |
 | `get_booking_link` | Resolve verified booking links to official partner checkouts for shortlisted offers |
 
 ---
@@ -121,7 +122,7 @@ Or get a key manually at [routeanyday.com/account](https://routeanyday.com/accou
 ## Example Prompts
 
 - *"Find direct flights from London to Barcelona next month for 2 adults under $300 and 4-star hotels near the beach."*
-- *"Plan a 5-night trip to Bangkok in January from Tokyo with riverside 5-star hotels and top food tours."*
+- *"Plan a multi-city Japan trip: London to Tokyo on Mar 10, Osaka to London on Mar 20, plus top-rated ramen spots in Kyoto under $20/person."*
 - *"Compare the cheapest round-trip flights from New York to Lisbon with carry-on included."*
 - *"Find the best 5G travel eSIM for a 10-day trip to Tokyo (compare fixed GB vs unlimited)."*
 

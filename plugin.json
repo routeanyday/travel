@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "routeanyday-travel",
-  "version": "1.3.0",
-  "description": "Real-time worldwide flights, hotels, local attractions, and travel eSIM search across 1,000+ airlines, hotels, and travel providers with verified partner booking links.",
+  "version": "1.4.0",
+  "description": "Real-time worldwide flights, hotels/Airbnb, local attractions, restaurants/bars, and travel eSIM search across 1,000+ airlines, hotels, and travel providers with verified partner booking links.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -17,6 +17,7 @@
     "hotels",
     "attractions",
     "tours",
+    "restaurants",
     "esim",
     "trip-planning"
   ],
@@ -24,14 +25,15 @@
     "com.openai": {
       "interface": {
         "displayName": "RouteAnyDay Travel",
-        "shortDescription": "Live flights, hotels, tours & eSIM",
-        "longDescription": "Search real-time worldwide flights, hotels/Airbnb stays, local tours or landmarks, and prepaid travel eSIM plans across 200+ countries with verified partner booking links. RouteAnyDay Travel is read-only: it compares live availability and hands off direct partner links so travelers complete bookings on the provider website.",
+        "shortDescription": "Live flights, hotels, tours, dining & eSIM",
+        "longDescription": "Search real-time worldwide flights (one-way, round-trip, multi-city, flexible dates, flight numbers), hotels/Airbnb stays, local tours or landmarks, restaurants/bars, and prepaid travel eSIM plans across 200+ countries with verified partner booking links. RouteAnyDay Travel is read-only: it compares live availability and hands off direct partner links so travelers complete bookings on the provider website.",
         "developerName": "RouteAnyDay",
         "category": "Travel",
         "capabilities": [
           "Search flights",
           "Search hotels",
           "Search local attractions",
+          "Search restaurants",
           "Search travel eSIM",
           "Get booking links"
         ],
@@ -102,7 +104,7 @@
         "commerce_description": "Read-only travel search and price comparison. The plugin does not process payments or complete bookings; travelers click through to third-party airline, hotel, or tour websites to complete any purchase."
       },
       "publication": {
-        "release_notes": "Initial release with live worldwide flight, hotel, and attraction search plus verified partner booking links."
+        "release_notes": "v1.4.0: Added multi-city/open-jaw flights, flight_number lookup, search_cheapest_dates, search_restaurants with budget filters and guest reviews, and updated offer details."
       }
     }
   }

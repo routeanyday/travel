@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "routeanyday-travel",
-  "version": "1.3.0",
-  "description": "Free real-time worldwide flights, hotels/Airbnb, local attractions/tours, and travel eSIM search via RouteAnyDay MCP with verified booking links. No API key required.",
+  "version": "1.4.0",
+  "description": "Free real-time worldwide flights, hotels/Airbnb, local attractions/tours, restaurants/bars, and travel eSIM search via RouteAnyDay MCP with verified booking links. No API key required.",
   "author": {
     "name": "RouteAnyDay",
     "email": "support@routeanyday.com",
@@ -20,6 +20,7 @@
     "airbnb",
     "attractions",
     "tours",
+    "restaurants",
     "esim",
     "mcp"
   ],
@@ -27,7 +28,7 @@
     "com.openai": {
       "interface": {
         "displayName": "RouteAnyDay Travel",
-        "shortDescription": "Live flights, hotels, tours & travel eSIM with booking links",
+        "shortDescription": "Live flights, hotels, tours, dining & eSIM with booking links",
         "category": "Travel",
         "icon": "./assets/icon.png"
       }
